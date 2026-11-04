@@ -1,0 +1,174 @@
+/* D6-09: 첨부 레퍼런스 기반의 간결한 달력 카드. 멤버는 달력 위에 배치 */
+.calendar-member-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 20px 0 14px;
+  padding: 12px 14px;
+  background: var(--surface-soft,#f5f4fc);
+  border: 1px solid var(--line,#e5e3f0);
+  border-radius: 12px;
+}
+.calendar-member-title {
+  font-size: 12px;
+  font-weight: 750;
+  white-space: nowrap;
+  color: var(--text,#34364e);
+}
+.calendar-member-strip .member-legend {
+  margin: 0;
+  gap: 8px 16px;
+}
+.calendar-grid {
+  gap: 6px;
+}
+.day-cell {
+  min-height: 91px;
+  justify-content: flex-start;
+  padding: 8px 4px 5px;
+  background: var(--card,#fff);
+  border-color: transparent;
+  border-radius: 9px;
+  gap: 0;
+  box-shadow: 0 0 1px 2px #bdb9b969;
+}
+.day-cell .day-number {
+  align-self: flex-start;
+  margin-left: 7px;
+  font-size: 13px;
+}
+.day-cell .day-voters {
+  margin: auto 0 5px;
+  min-height: 12px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.day-cell .day-count {
+  display: block;
+  width: 100%;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+  background: #f1f1fa;
+  border-radius: 4px;
+  padding: 2px 1px;
+  color: #777c9a;
+  white-space: nowrap;
+}
+.day-cell.has-votes .day-count {
+  background: #eeebff;
+  color: #5143bb;
+}
+.day-cell.is-selected {
+  background: #f1efff;
+  border: 1px solid #a99eff;
+  box-shadow: 0 0 0 1px #7061e720;
+}
+.day-cell.is-confirmed {
+  background: #e7f7ef;
+  border: 1px solid #23aa80;
+  box-shadow: 0 0 0 1px #23aa8025;
+}
+.day-status-tag {
+  position: absolute;
+  right: 4px;
+  top: 5px;
+  border-radius: 3px;
+  padding: 2px 4px;
+  font-size: 9px;
+  font-weight: 750;
+  background: #18a479;
+  color: white;
+}
+.day-cell.is-past {
+  background: #f4f5f7;
+  opacity: .58;
+}
+.day-cell.is-past .day-count {
+  background: #eaeaf0;
+}
+.calendar-key {
+  display: flex;
+  gap: 8px 17px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted,#777d98);
+  margin: 15px 0;
+}
+.calendar-key>span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.calendar-key-mark {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.calendar-key-mark.mine {
+  background: #7061ec;
+}
+.calendar-key-mark.best {
+  background: #18ab83;
+}
+.calendar-key-hint {
+  margin-left: auto;
+}
+[data-theme="dark"] .calendar-member-strip {
+  background: #282a3a;
+  border-color: #3b3d53;
+}
+[data-theme="dark"] .day-cell {
+  background: #292b3b;
+  color: #e8e7f9;
+  border-color: #393b51;
+}
+[data-theme="dark"] .day-cell.has-votes .day-count {
+  background: #3f3862;
+  color: #d4ccff;
+}
+[data-theme="dark"] .day-cell .day-count {
+  background: #343648;
+  color: #a7a9c5;
+}
+[data-theme="dark"] .day-cell.is-selected {
+  background: #3c355e;
+  border-color: #9385f0;
+}
+[data-theme="dark"] .day-cell.is-confirmed {
+  background: #17483a;
+  border-color: #36bd91;
+}
+[data-theme="dark"] .day-cell.is-past {
+  background: #222431;
+  opacity: .65;
+}
+@media (max-width:767px) {
+  .calendar-member-strip {
+    padding: 10px;
+    margin: 14px 0 9px;
+  }
+  .calendar-grid {
+    gap: 3px;
+  }
+  .day-cell {
+    min-height: 69px;
+    padding: 5px 1px 3px;
+  }
+  .day-cell .day-number {
+    font-size: 11px;
+    margin-left: 3px;
+  }
+  .day-cell .day-count {
+    font-size: 8px;
+  }
+  .day-voters {
+    gap: 2px;
+  }
+  .calendar-key-hint {
+    margin-left: 0;
+  }
+}

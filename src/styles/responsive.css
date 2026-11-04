@@ -1,0 +1,236 @@
+/* [반응형] 1024px 이하에서는 상세를 아래로, 767px 이하에서는 바텀시트로 전환합니다. */
+@media (max-width:1023px) {
+  .room-layout {
+    grid-template-columns: 1fr;
+  }
+  .sidebar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .confirm-shortcut {
+    grid-column: 1/-1;
+  }
+  .rooms-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .hero {
+    gap: 20px;
+  }
+  .hero-visual {
+    padding: 25px 16px;
+  }
+}
+@media (max-width:767px) {
+  .site-header {
+    height: 64px;
+  }
+  .header-inner {
+    padding: 0 16px;
+  }
+  .brand {
+    font-size: 19px;
+  }
+  .brand img {
+    height: 39px;
+    width: 39px;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-nav {
+    display: flex;
+  }
+  .page-container {
+    padding: 22px 14px 100px;
+  }
+  .footer span {
+    display: block;
+    padding: 6px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 30px;
+  }
+  .hero-copy h1 {
+    font-size: 42px;
+  }
+  .hero-copy p {
+    font-size: 14px;
+  }
+  .hero-visual {
+    padding: 28px 18px;
+  }
+  .feature-section {
+    padding: 43px 0;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .feature {
+    padding: 23px;
+  }
+  .cta-band {
+    padding: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .rooms-grid {
+    grid-template-columns: 1fr;
+  }
+  .list-heading {
+    align-items: start;
+  }
+  .list-heading .btn {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .room-header {
+    padding: 18px;
+    align-items: flex-start;
+  }
+  .room-header h1 {
+    font-size: 24px;
+  }
+  .room-header .btn {
+    padding: 11px;
+  }
+  .room-actions .btn span {
+    display: none;
+  }
+  .room-summary {
+    padding: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .summary-progress {
+    min-width: 0;
+    text-align: left;
+  }
+  .calendar-panel {
+    padding: 16px;
+  }
+  .mobile-stack {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .mode-switch {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .calendar-toolbar {
+    margin: 18px 0 8px;
+  }
+  .calendar-toolbar .muted {
+    display: none;
+  }
+  .calendar-grid {
+    gap: 3px;
+  }
+  .weekday {
+    padding: 9px 0;
+  }
+  .day-cell {
+    min-height: 58px;
+    border-radius: 8px;
+    gap: 4px;
+  }
+  .day-number {
+    font-size: 13px;
+  }
+  .day-count {
+    font-size: 10px;
+  }
+  .calendar-empty {
+    min-height: 58px;
+  }
+  .calendar-legend {
+    gap: 11px;
+  }
+  .desktop-submit,.detail-panel,.confirm-shortcut {
+    display: none;
+  }
+  .sidebar {
+    display: block;
+  }
+  .top-dates {
+    padding: 19px;
+    margin-top: 16px;
+  }
+  .mobile-bottom-action {
+    position: fixed;
+    z-index: 5;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: block;
+    background: #fffffff2;
+    backdrop-filter: blur(9px);
+    padding: 10px 15px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+  }
+  .sheet-backdrop {
+    display: flex;
+    align-items: flex-end;
+    padding: 0;
+  }
+  .sheet {
+    width: 100%;
+    max-height: 85dvh;
+    overflow: auto;
+    background: white;
+    border-radius: 22px 22px 0 0;
+    padding: 12px 22px calc(24px + env(safe-area-inset-bottom));
+  }
+  .sheet-handle {
+    height: 5px;
+    width: 42px;
+    background: #d7d8e2;
+    border-radius: 10px;
+    margin: 0 auto 17px;
+  }
+  .sheet .btn {
+    margin-top: 25px;
+  }
+  .form-card {
+    padding: 20px;
+  }
+  .form-cols {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .form-wrap {
+    margin: 0;
+  }
+  .modal {
+    padding: 20px;
+  }
+}
+@media (max-width:359px) {
+  .page-container {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+  .calendar-panel {
+    padding: 10px;
+  }
+  .day-cell {
+    min-height: 50px;
+  }
+  .day-count {
+    font-size: 9px;
+  }
+  .mode-switch button {
+    padding: 10px 6px;
+  }
+  .room-header {
+    padding: 13px;
+  }
+  .room-header h1 {
+    font-size: 22px;
+  }
+}

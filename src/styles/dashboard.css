@@ -1,0 +1,330 @@
+/* [대시보드 공통] 첨부한 PC 시안에 맞춘 여백·톤·카드 형태 */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.dashboard-top,
+.dashboard-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+}
+
+.dashboard-top h1 {
+  margin: 8px 0 4px;
+  font-size: clamp(27px, 3vw, 36px);
+}
+
+.dashboard-top p,
+.dashboard-section-head p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #6857e6;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* [초대코드] 입력 영역을 안내 카드 오른쪽에 배치 */
+.invite-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 22px;
+  background: #eeefff;
+  border-radius: 14px;
+}
+
+.invite-entry-intro,
+.invite-entry-form,
+.dashboard-stat,
+.dashboard-card-top,
+.dashboard-participants-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.invite-entry-intro strong { font-size: 14px; }
+.invite-entry-intro p { color: #898eaa; font-size: 12px; }
+.invite-entry-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  color: #6252df;
+  border-radius: 11px;
+  flex: none;
+}
+
+.invite-entry-form input {
+  width: min(260px, 35vw);
+  height: 45px;
+  border: 1px solid #e3e5f0;
+  border-radius: 9px;
+  padding: 0 13px;
+  background: #fff;
+}
+
+.invite-entry-form .btn { min-height: 45px; }
+.invite-entry-message {
+  grid-column: 1 / -1;
+  color: #a45359;
+  font-size: 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* [4칸 요약] 모바일에서는 두 칸씩 배치 */
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.dashboard-stat {
+  background: #fff;
+  border: 1px solid #c9c9cf;
+  border-radius: 13px;
+  padding: 18px;
+  min-width: 0;
+}
+
+.dashboard-stat-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; flex: none; }
+.dashboard-stat-icon.purple { background: #f0edff; color: #6754de; }
+.dashboard-stat-icon.amber { background: #fff2dd; color: #d9983e; }
+.dashboard-stat-icon.mint { background: #dff8ed; color: #16a67a; }
+.dashboard-stat-icon.rose { background: #ffe8e8; color: #d57878; }
+.dashboard-stat p { color: #9297aa; font-size: 12px; }
+.dashboard-stat strong { display: block; font-size: 20px; margin-top: 4px; }
+
+/* [모임 카드] 첨부 시안처럼 상태-이름-참여자-추천 날짜-입장 버튼 구성 */
+.dashboard-section-head { margin: 2px 0 -5px; }
+.dashboard-section-head h2 { margin-bottom: 5px; }
+.dashboard-room-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.dashboard-room-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+  padding: 19px;
+  border: 1px solid #ededf3;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.dashboard-card-top { justify-content: space-between; flex-wrap: wrap; }
+.dashboard-badges { display: flex; flex-wrap: wrap; gap: 5px; }
+.dashboard-badge { border-radius: 50px; padding: 5px 7px; font-size: 10px; font-weight: 800; }
+.dashboard-badge.owner { background: #fff1dc; color: #b57828; }
+.dashboard-badge.collecting { background: #efecff; color: #6650c4; }
+.dashboard-badge.confirmed { background: #e7faee; color: #178d65; }
+.dashboard-badge.cancelled { background: #fff0f0; color: #b65563; }
+.dashboard-member-count { color: #9a9fb1; font-size: 11px; }
+.dashboard-room-card h2 { font-size: 19px; }
+.dashboard-room-subtitle { color: #969caf; font-size: 12px; margin-top: -7px; }
+
+.dashboard-participants { background: #f0efff; border-radius: 11px; padding: 13px; }
+.dashboard-participants-head { justify-content: space-between; font-size: 11px; }
+.dashboard-participants-head span { color: #8c8ca5; }
+.dashboard-avatars { display: flex; align-items: center; gap: 3px; margin-top: 11px; }
+.dashboard-avatar {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  flex: none;
+}
+.dashboard-people-names { color: #888baa; font-size: 10px; margin-left: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dashboard-best-date { display: flex; flex-direction: column; gap: 6px; background: #d8f9e9; border-radius: 11px; padding: 13px; }
+.dashboard-best-date span { display: flex; align-items: center; gap: 5px; color: #108767; font-size: 11px; font-weight: 800; flex-wrap: wrap; }
+.dashboard-best-date small { color: #60a18a; font-size: 11px; }
+.dashboard-room-open { display: flex; align-items: center; justify-content: center; gap: 8px; background: #5548df; color: #fff; border-radius: 8px; padding: 12px; font-size: 13px; font-weight: 800; margin-top: auto; }
+.dashboard-room-open:hover { background: #4436c9; }
+.dashboard-empty { display: flex; flex-direction: column; align-items: center; gap: 16px; background: #fff; padding: 35px; border-radius: 14px; text-align: center; }
+
+/* [구글 계정 UI] 로그인 연결은 미구현이므로 모달에서 안내만 표시 */
+.dashboard-google-connect { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #5e627d; font-size: 12px; cursor: pointer; white-space: nowrap; }
+.google-g { color: #4285f4; font-weight: 900; font-size: 17px; }
+.coming-soon { border-radius: 30px; padding: 4px 7px; background: #f1efff; color: #7266bc; font-size: 10px; }
+.google-connect-modal { position: relative; text-align: center; }
+.google-connect-modal p { color: #8288a0; font-size: 13px; line-height: 1.7; }
+.google-connect-modal .google-disclaimer { color: #a56873; background: #fff2f3; border-radius: 10px; padding: 12px; margin: 18px 0; }
+.google-dialog-icon { display: grid; place-items: center; margin: 0 auto 16px; width: 54px; height: 54px; border-radius: 14px; background: #eef4ff; color: #4285f4; font-weight: 900; font-size: 28px; }
+.google-close { position: absolute; right: 10px; top: 6px; border: 0; background: transparent; color: #8288a0; }
+
+@media (max-width: 1023px) {
+  .dashboard-room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dashboard-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 767px) {
+  .dashboard-top { align-items: flex-start; }
+  .dashboard-top .btn { font-size: 11px; padding: 10px; }
+  .invite-entry { grid-template-columns: 1fr; padding: 17px; }
+  .invite-entry-form { width: 100%; }
+  .invite-entry-form input { flex: 1; min-width: 0; width: auto; }
+  .dashboard-stats { gap: 9px; }
+  .dashboard-stat { padding: 12px; gap: 8px; }
+  .dashboard-stat-icon { width: 34px; height: 34px; }
+  .dashboard-stat strong { font-size: 17px; }
+  .dashboard-stat p { font-size: 11px; }
+  .dashboard-room-grid { grid-template-columns: 1fr; }
+  .dashboard-section-head { align-items: flex-start; }
+}
+
+/* [Google 연동 버튼] PC/모바일 공통 헤더에서 명확히 보이도록 강조 */
+.site-header .dashboard-google-connect {
+  padding: 9px 12px;
+  border: 1px solid #dddaf8;
+  border-radius: 10px;
+  background: #faf9ff;
+  color: #4940a2;
+  font-weight: 700;
+}
+@media (max-width: 767px) {
+  .site-header .dashboard-google-connect {
+    padding: 7px;
+    font-size: 11px;
+  }
+  .site-header .dashboard-google-connect .coming-soon {
+    display: none;
+  }
+}
+
+
+/* [새 모임 타일] 시안의 연보라 배경·점선 테두리·중앙 정렬을 반영합니다. */
+.dashboard-create-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  padding: 28px 16px;
+  gap: 9px;
+  text-align: center;
+  background: #f4f3ff;
+  border: 1px dashed #ded9fc;
+  border-radius: 14px;
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.dashboard-create-tile:hover {
+  background: #edebff;
+  border-color: #9689ec;
+  transform: translateY(-2px);
+}
+
+.dashboard-create-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  color: #6657e6;
+  background: #fff;
+  margin-bottom: 4px;
+}
+
+.dashboard-create-tile strong {
+  font-size: 16px;
+  color: #272a43;
+}
+
+.dashboard-create-description {
+  color: #9396aa;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.dashboard-create-action {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  color: #5d50d8;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* [상단 새 모임 버튼] 호버 시 글자/배경 색상을 서로 교환합니다. */
+.desktop-nav a.nav-create:hover,
+.desktop-nav a.nav-create:focus-visible {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+/* D6-10: 모임 카드 하단 관리 버튼 및 삭제 확인창 */
+.dashboard-card-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+.dashboard-manage-button {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 12px;
+  padding: 10px 12px;
+  min-height: 43px;
+}
+.dashboard-manage-button:hover { background: var(--surface-soft); }
+.dashboard-manage-button.danger { color: #bb3552; }
+.dashboard-management-backdrop {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #1114249a;
+  padding: 16px;
+}
+.dashboard-management-modal {
+  width: min(100%, 460px);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px;
+  box-shadow: 0 20px 60px #11142435;
+}
+.dashboard-management-modal h2 { margin-bottom: 16px; }
+.dashboard-management-modal p { margin: 12px 0; }
+.dashboard-management-modal label { display: block; font-size: 13px; margin: 16px 0 8px; }
+.dashboard-management-modal input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #afb0b5;
+  border-radius: 8px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+.dashboard-management-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+@media (max-width: 767px) {
+  .dashboard-card-actions { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,250 @@
+/* [디자인 토큰] 색상과 간격을 수정하려면 먼저 이 영역을 변경하세요. */
+:root {
+  font-family: Pretendard,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color: #272a43;
+  background: #f7f8fd;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --primary: #5548df;
+  --primary-dark: #4335cb;
+  --soft: #eeedff;
+  --text: #272a43;
+  --muted: #80859c;
+  --line: #e9eaf2;
+  --card: #fff;
+  --radius: 18px;
+}
+* {
+  box-sizing: border-box;
+}
+html,body,#root {
+  min-width: 320px;
+  margin: 0;
+  min-height: 100%;
+}
+button,input,textarea,select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible {
+  outline: 3px solid #a6a0fb;
+  outline-offset: 2px;
+}
+h1,h2,h3,h4,p {
+  margin: 0;
+}
+p {
+  line-height: 1.65;
+}
+h1 {
+  font-size: clamp(27px,3.2vw,39px);
+  letter-spacing: -1.5px;
+}
+h2 {
+  font-size: 20px;
+  letter-spacing: -.5px;
+}
+h3 {
+  font-size: 17px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 13px;
+}
+.center {
+  text-align: center;
+}
+.full {
+  width: 100%;
+}
+.row {
+  display: flex;
+  align-items: center;
+}
+.space-between {
+  justify-content: space-between;
+}
+.gap-8 {
+  gap: 8px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 20px #252d6508;
+}
+.eyebrow {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  color: #6657de;
+}
+.site-header {
+  height: 76px;
+  background: #fff;
+  border-bottom: 1px solid #ececf3;
+}
+.header-inner {
+  max-width: 1200px;
+  height: 100%;
+  margin: auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 850;
+  font-size: 23px;
+  letter-spacing: -1.3px;
+}
+.brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: cover;
+  object-position: center 24%;
+  border-radius: 12px;
+}
+.brand-q {
+  color: #6857e6;
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.desktop-nav a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.desktop-nav a:hover,.nav-active {
+  color: var(--primary);
+}
+.desktop-nav .nav-create {
+  background: var(--primary);
+  color: #fff;
+  padding: 11px 17px;
+  border-radius: 10px;
+}
+.mobile-nav {
+  display: none;
+  gap: 7px;
+}
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 36px 24px 72px;
+  min-height: calc(100vh - 150px);
+}
+.footer {
+  padding: 26px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: #8a90a6;
+  font-size: 12px;
+}
+.footer span {
+  padding-left: 12px;
+}
+.page-head {
+  margin-bottom: 26px;
+}
+.page-head h1 {
+  margin: 8px 0;
+}
+.page-head p {
+  color: var(--muted);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 19px;
+  border-radius: 11px;
+  font-weight: 750;
+  font-size: 14px;
+  border: 1px solid transparent;
+  min-height: 46px;
+  transition: .15s;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+.btn-secondary {
+  background: #fff;
+  color: #5146bd;
+  border-color: #dddaf8;
+}
+
+#selectPosit:hover{
+  background: #16865f;
+  color: #fff;
+}
+
+#selectNegati:hover{
+  background: #c63450;
+  color: #fff;
+}
+
+.btn-plain {
+  background: transparent;
+  color: #5f55cd;
+}
+.btn-white {
+  background: #fff;
+  color: #4e43ba;
+}
+.icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #e8e8f2;
+  border-radius: 10px;
+  background: #fff;
+  color: #696b85;
+}
+.status-pill {
+  display: inline-block;
+  background: #f0eefe;
+  color: #5c51c7;
+  border-radius: 99px;
+  padding: 7px 11px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.status-pill.confirmed {
+  color: #087a63;
+  background: #e6faf2;
+}
+.status-pill.cancelled {
+  color: #8f4658;
+  background: #ffedf1;
+}

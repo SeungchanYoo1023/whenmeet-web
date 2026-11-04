@@ -1,0 +1,70 @@
+/* D6-13: 확정된 일정의 버전별 참여자 확인 상태 */
+.schedule-ack-panel {
+  margin-top: 18px;
+  padding: 14px;
+  border: 1px solid var(--border-color, #dedfec);
+  border-radius: 12px;
+  background: var(--surface-soft, #f3f2fb);
+}
+
+.schedule-ack-panel__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.schedule-ack-panel__description {
+  margin: 8px 0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.schedule-ack-panel__members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0;
+}
+
+.schedule-ack-panel__member {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #e5e7ef;
+  color: #414456;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.schedule-ack-panel__member.is-acknowledged {
+  color: #126c4b;
+  background: #dcf7e8;
+}
+
+.schedule-ack-panel__error {
+  margin: 8px 0;
+  font-size: 12px;
+  color: #b62443;
+}
+
+[data-theme="dark"] .schedule-ack-panel {
+  background: #292b3c;
+  border-color: #484b64;
+}
+
+[data-theme="dark"] .schedule-ack-panel__member {
+  background: #393b50;
+  color: #dddaf2;
+}
+
+[data-theme="dark"] .schedule-ack-panel__member.is-acknowledged {
+  background: #244b3c;
+  color: #a7f4d2;
+}
+
+[data-theme="dark"] .schedule-ack-panel__error {
+  color: #ffabbc;
+}

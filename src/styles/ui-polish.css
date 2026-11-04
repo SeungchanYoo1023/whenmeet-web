@@ -1,0 +1,159 @@
+/* D6-10 UI 보정: 카드 배치·다크모드 대비·선택 상태 */
+
+/* 사용자 지정 초대코드 영역 색상 */
+.invite-entry {
+  background: #dcdcdd;
+}
+
+[data-theme="dark"] .invite-entry {
+  background: #222431;
+}
+
+/* 모임 카드의 본문 간격을 일관되게 유지 */
+.dashboard-room-card {
+  background: #ffffff;
+  border: 1px solid #dce0ec;
+  box-shadow: 0 4px 16px rgb(25 28 56 / 37%);
+}
+
+.dashboard-room-subtitle {
+  min-height: 36px;
+  max-height: 36px;
+  margin-top: 0;
+  line-height: 18px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.dashboard-room-grid {
+  margin-top: 24px;
+}
+
+/* 생성 카드는 제목/설명 영역과 여백을 확보 */
+.dashboard-create-tile {
+  margin-top: 0;
+  background: #efedff;
+  border-color: #bfb8ec;
+}
+
+[data-theme="dark"] .dashboard-create-tile {
+  background: #292b3e;
+  border-color: #575077;
+  color: #f1eefe;
+}
+
+[data-theme="dark"] .dashboard-create-tile:hover {
+  background: #37334f;
+  border-color: #9e8ff5;
+}
+
+[data-theme="dark"] .dashboard-create-tile strong,
+[data-theme="dark"] .dashboard-create-description,
+[data-theme="dark"] .dashboard-create-action {
+  color: #e8e5fc;
+}
+
+[data-theme="dark"] .dashboard-create-icon {
+  background: #494269;
+  color: #ffffff;
+}
+
+/* 초대 링크의 미리보기: 배경과 글자색을 한 쌍으로 제어 */
+[data-theme="dark"] .invite-banner {
+  background: #32314d;
+  border: 1px solid #575578;
+}
+
+[data-theme="dark"] .invite-banner h2 {
+  color: #ffffff;
+}
+
+[data-theme="dark"] .invite-banner span,
+[data-theme="dark"] .invite-banner p {
+  color: #ded8ff;
+}
+
+/* 일자에 내가 투표했는지, 최다 추천일인지 명확히 구별 */
+.day-cell.is-mine:not(.is-past) {
+  outline: 2px solid #6e60e8;
+  outline-offset: -2px;
+}
+
+.day-status-tag.mine {
+  background: #6554d6;
+  color: #ffffff;
+}
+
+.day-best-label {
+  position: absolute;
+  right: 4px;
+  top: 25px;
+  font-size: 9px;
+  font-weight: 750;
+  color: #0f815c;
+  background: #ccf5e0;
+  border-radius: 5px;
+  padding: 2px 4px;
+}
+
+[data-theme="dark"] .day-cell.is-mine:not(.is-past) {
+  outline-color: #b5a8ff;
+}
+
+[data-theme="dark"] .day-cell .day-count,
+[data-theme="dark"] .day-cell.has-votes .day-count {
+  color: #f2efff;
+  background: #444360;
+}
+
+[data-theme="dark"] .day-best-label {
+  color: #bbffe0;
+  background: #235744;
+}
+
+/* BEST 3 날짜 선택은 hover보다 선명한 선택 테두리 사용 */
+[data-theme="dark"] .top-item.picked,
+[data-theme="dark"] .top-item.picked:hover {
+  background: #40365f;
+  border: 2px solid #b9a9ff;
+  box-shadow: 0 0 0 2px rgb(185 169 255 / 30%);
+  color: #ffffff;
+}
+
+/* 메모 textarea는 다크모드에서 흰 글자가 흰 배경과 겹치지 않도록 수정 */
+[data-theme="dark"] .confirmed-memo-label + textarea[readonly] {
+  background: #303248;
+  border: 1px solid #555872;
+  color: #f6f4ff;
+}
+
+[data-theme="dark"] .confirmed-memo-label + textarea[readonly]::placeholder {
+  color: #b4b5d0;
+}
+
+/* D6-10 후속: 모임 생성 폼의 입력창과 제출 버튼 사이 여유 공간 */
+.form-card > button[type="submit"] {
+  margin-top: 18px;
+}
+
+/* 내 일정 배지가 없으면 최다 배지를 날짜 카드 오른쪽 위로 올립니다. */
+.day-cell.is-best:not(.is-mine) .day-best-label {
+  top: 5px;
+}
+
+/* 다크모드 날짜 상세 집계: 밝은 배경과 흰 글자 충돌 방지 */
+[data-theme="dark"] .detail-number {
+  background: #303247;
+  border: 1px solid #484b66;
+}
+
+[data-theme="dark"] .detail-number strong {
+  color: #e4dcff;
+}
+
+[data-theme="dark"] .detail-number small,
+[data-theme="dark"] .detail-number span {
+  color: #c3c5e0;
+}

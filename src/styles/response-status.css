@@ -1,0 +1,102 @@
+/* D6-11: 응답 상태는 날짜별 투표 색상과 구별합니다. */
+.member-legend-item {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.member-legend-name {
+  font-weight: 700;
+  color: var(--text, #29243d);
+}
+
+.member-response-badge {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.member-response-badge.submitted {
+  color: #076347;
+  background: #d5f8e8;
+}
+
+.member-response-badge.draft {
+  color: #6346aa;
+  background: #eee8ff;
+}
+
+.member-response-badge.unanswered {
+  color: #555d70;
+  background: #e7eaf0;
+}
+
+.response-action-panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 16px;
+  margin: 14px 0;
+  background: var(--surface-soft, #f5f4fc);
+  border: 1px solid var(--line, #e5e3f0);
+  border-radius: 12px;
+}
+
+.response-action-panel p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted, #737890);
+}
+
+.response-action-panel .btn {
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .member-legend-name {
+  color: #f1edff;
+}
+
+[data-theme="dark"] .member-response-badge.submitted {
+  background: #194837;
+  color: #b2f7d7;
+}
+
+[data-theme="dark"] .member-response-badge.draft {
+  background: #41345b;
+  color: #e5d7ff;
+}
+
+[data-theme="dark"] .member-response-badge.unanswered {
+  background: #3b3d50;
+  color: #e0e2f4;
+}
+
+[data-theme="dark"] .response-action-panel {
+  background: #292b3c;
+  border-color: #494b61;
+}
+
+@media (max-width: 640px) {
+  .response-action-panel {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* D6-10 후속 UI 요청: 미선택 참여자 이름 가독성 */
+.member-chip.neutral.detail-unselected-name {
+  font-weight: 700;
+  color: #45405f;
+}
+
+[data-theme="dark"] .member-chip.neutral.detail-unselected-name {
+  color: #e9e4ff;
+  background: #34364b;
+  border-color: #5c5679;
+}

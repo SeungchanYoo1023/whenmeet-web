@@ -1,0 +1,165 @@
+/* [홈] PC에서는 소개와 달력 프리뷰를 양쪽으로 배치합니다. */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 44px;
+  min-height: 430px;
+}
+.hero-copy h1 {
+  font-size: clamp(36px,4.8vw,60px);
+  letter-spacing: -2.6px;
+  margin: 16px 0;
+}
+.hero-copy em {
+  font-style: normal;
+  color: var(--primary);
+}
+.hero-copy p {
+  color: #747b94;
+  font-size: 16px;
+}
+.hero-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 29px;
+  flex-wrap: wrap;
+}
+.subtle-note {
+  display: block;
+  margin-top: 15px;
+  font-size: 12px;
+  color: #989db1;
+}
+.hero-visual {
+  position: relative;
+  background: linear-gradient(130deg,#eeeaff,#e8efff);
+  padding: 45px 35px;
+  border-radius: 35px;
+}
+.hero-panel {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 22px 60px #4b43a927;
+}
+.hero-panel-title {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+.hero-week {
+  display: grid;
+  grid-template-columns: repeat(7,minmax(0,1fr));
+  gap: 7px;
+}
+.hero-day {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+  border-radius: 11px;
+  background: #f6f6fb;
+  padding: 10px 2px;
+  min-height: 86px;
+}
+.hero-day span {
+  font-size: 12px;
+  color: #959bad;
+}
+.hero-day b {
+  font-size: 18px;
+}
+.hero-day.highlighted {
+  background: var(--primary);
+  color: #fff;
+}
+.hero-day.highlighted span {
+  color: #dfdcff;
+}
+.hero-suggestion {
+  margin-top: 20px;
+  background: #f5f3ff;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.hero-suggestion strong {
+  color: #5342c5;
+}
+.floating-pill {
+  position: absolute;
+  right: 6px;
+  bottom: 20px;
+  background: #fff;
+  box-shadow: 0 7px 20px #4b43a91b;
+  padding: 12px 17px;
+  border-radius: 99px;
+  font-weight: 700;
+  font-size: 13px;
+}
+.feature-section {
+  padding: 72px 0;
+}
+.section-center {
+  text-align: center;
+  margin-bottom: 26px;
+}
+.section-center h2 {
+  font-size: 28px;
+  margin: 9px 0;
+}
+.section-center p {
+  color: var(--muted);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+.feature {
+  padding: 30px;
+}
+.feature-icon {
+  width: 53px;
+  height: 53px;
+  display: grid;
+  place-items: center;
+  background: #f0eeff;
+  border-radius: 14px;
+  color: #5e50d8;
+  margin-bottom: 18px;
+}
+.feature small {
+  color: #8175d8;
+  font-weight: 800;
+}
+.feature h3 {
+  margin: 8px 0;
+}
+.feature p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.cta-band {
+  background: linear-gradient(120deg,#6253e6,#4a43ba);
+  color: #fff;
+  border-radius: 23px;
+  padding: 30px 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.cta-band p {
+  color: #e1defc;
+  font-size: 14px;
+  margin-top: 7px;
+}

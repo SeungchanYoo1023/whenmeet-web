@@ -1,0 +1,209 @@
+/* D6-12: 날짜별 선호·불가·미응답. 기존 테마 변수와 대비를 유지합니다. */
+.preference-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  margin: 15px 0;
+}
+
+.preference-stats span {
+  padding: 10px 5px;
+  border-radius: 9px;
+  background: var(--surface-soft, #f3f2fb);
+  color: var(--text, #29243d);
+  font-size: 12px;
+  text-align: center;
+}
+
+.preference-stats strong { display: block; font-size: 17px; margin-bottom: 3px; }
+.preference-stats span:nth-child(1) strong { color: #17805a; }
+.preference-stats span:nth-child(2) strong { color: #c63c53; }
+.preference-main-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.preference-actions { display: grid; gap: 8px; margin-top: 18px; }
+.preference-main-actions .btn { justify-content: center; min-width: 0; }
+.preference-preferred-active { background: #16865f; color: #fff; border: 1px solid #16865f; }
+.preference-unavailable-active { background: #c63450; color: #fff; border: 1px solid #c63450; }
+.preference-clear { opacity: 0.9; }
+.member-chip.unavailable { background: #feecef; color: #a52a43; border: 1px solid #f2bcc8; font-weight: 700; }
+.day-cell.is-mine-unavailable { box-shadow: inset 0 0 0 2px #d85870; }
+[data-theme="dark"] .preference-stats span { background: #34364b; color: #eeeaff; }
+[data-theme="dark"] .preference-stats span:nth-child(1) strong { color: #89ebc2; }
+[data-theme="dark"] .preference-stats span:nth-child(2) strong { color: #ff9ead; }
+[data-theme="dark"] .member-chip.unavailable { background: #492e41; color: #ffccd5; border-color: #945269; }
+[data-theme="dark"] .preference-preferred-active { background: #166447; color: #fff; border-color: #69d3a6; }
+[data-theme="dark"] .preference-unavailable-active { background: #9e2d48; color: #fff; border-color: #ff91a7; }
+@media (max-width: 420px) { .preference-main-actions { grid-template-columns: 1fr; } }
+
+/* 직접 불가 표시와 최다 배지가 겹치지 않게 분리합니다. */
+.day-status-tag.unavailable { background: #bf3852; color: #fff; }
+.day-cell.is-best.is-mine-unavailable .day-best-label { top: 25px; }
+[data-theme="dark"] .day-status-tag.unavailable { background: #a33051; color: #fff; }
+
+/* D6-12: 불가 응답이 한 명이라도 있는 날짜를 은은한 붉은 테두리로 강조합니다. */
+.day-cell.has-unavailable:not(.is-past):not(.is-confirmed) {
+  border: 1px solid #db8998;
+  box-shadow: inset 0 0 0 1px rgba(214, 99, 122, 0.10);
+}
+
+/* 선택 중임을 나타내는 보라색 외곽선은 계속 유지합니다. */
+.day-cell.has-unavailable.is-selected:not(.is-past):not(.is-confirmed) {
+  outline: 2px solid #7968f1;
+  outline-offset: 0;
+}
+
+.day-cell.has-unavailable.is-mine:not(.is-past):not(.is-confirmed) {
+  outline: 2px solid #6e60e8;
+  outline-offset: -2px;
+}
+
+.day-cell.has-unavailable.is-mine-unavailable:not(.is-past):not(.is-confirmed) {
+  box-shadow: inset 0 0 0 2px rgba(210, 67, 97, 0.28);
+}
+
+.day-unavailable-mark {
+  position: absolute;
+  top: 6px;
+  left: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c73e58;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.day-result {
+  display: grid;
+  width: 100%;
+  gap: 3px;
+  margin-top: 0;
+}
+
+.day-cell .day-result .day-count {
+  margin: 0;
+}
+
+.day-unavailable-pill {
+  display: block;
+  width: 100%;
+  padding: 2px 1px;
+  border-radius: 4px;
+  background: #ffe1e7;
+  color: #a32340;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.5;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* 확정된 날짜는 기존의 초록색 확정 테두리를 유지합니다. */
+.day-cell.has-unavailable.is-confirmed:not(.is-past) {
+  border-color: #23aa80;
+}
+
+[data-theme="dark"] .day-cell.has-unavailable:not(.is-past):not(.is-confirmed) {
+  border-color: #b86b80;
+  box-shadow: inset 0 0 0 1px rgba(255, 155, 176, 0.10);
+}
+
+[data-theme="dark"] .day-cell.has-unavailable.is-selected:not(.is-past):not(.is-confirmed) {
+  outline-color: #a99bff;
+}
+
+[data-theme="dark"] .day-cell.has-unavailable.is-mine:not(.is-past):not(.is-confirmed) {
+  outline-color: #b5a8ff;
+}
+
+[data-theme="dark"] .day-cell.has-unavailable.is-mine-unavailable:not(.is-past):not(.is-confirmed) {
+  box-shadow: inset 0 0 0 2px rgba(255, 155, 176, 0.24);
+}
+
+[data-theme="dark"] .day-unavailable-mark {
+  background: #f28ba0;
+  color: #351c28;
+}
+
+[data-theme="dark"] .day-unavailable-pill {
+  background: #58313e;
+  color: #ffd2dc;
+}
+
+@media (max-width: 767px) {
+  .day-unavailable-mark {
+    top: 4px;
+    left: 23px;
+    width: 11px;
+    height: 11px;
+    font-size: 8px;
+  }
+
+  .day-unavailable-pill {
+    font-size: 8px;
+    padding: 2px 0;
+  }
+}
+
+/* D6-13: 불가 응답은 테두리와 글자색만 강조하고 경고 아이콘은 사용하지 않습니다. */
+.day-cell .day-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.day-cell .day-result .day-count,
+.day-cell .day-result .day-unavailable-pill {
+  display: inline;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 10px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.day-cell .day-result .day-unavailable-pill {
+  color: #b52a48;
+  font-weight: 800;
+}
+
+[data-theme="dark"] .day-cell .day-result .day-unavailable-pill {
+  background: transparent;
+  color: #ff9fb1;
+}
+
+@media (max-width: 767px) {
+  .day-cell .day-result { gap: 2px; }
+  .day-cell .day-result .day-count,
+  .day-cell .day-result .day-unavailable-pill { font-size: 8px; }
+}
+
+/* 불가 상태는 셀 배경을 바꾸지 않고 테두리만 강조합니다. */
+.day-cell.has-unavailable:not(.is-past):not(.is-confirmed) {
+  border: 1px solid #d48a9b;
+  box-shadow: none;
+}
+
+[data-theme="dark"] .day-cell.has-unavailable:not(.is-past):not(.is-confirmed) {
+  border-color: #bd7a8d;
+  box-shadow: none;
+}
+
+/* 내가 선택한 날짜의 상태 표시는 기존 강조를 유지합니다. */
+.day-cell.has-unavailable.is-mine:not(.is-past):not(.is-confirmed) {
+  outline: 2px solid #6e60e8;
+  outline-offset: -2px;
+}
+
+[data-theme="dark"] .day-cell.has-unavailable.is-mine:not(.is-past):not(.is-confirmed) {
+  outline-color: #b5a8ff;
+}

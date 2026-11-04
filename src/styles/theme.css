@@ -1,0 +1,138 @@
+/* [D6-07] 밝은 모드 카드 대비 + 전역 다크모드. 사용자가 고른 테마는 브라우저에 유지됩니다. */
+:root {
+  color-scheme: light;
+  --page: #f3f4f9;
+  --surface: #fff;
+  --surface-soft: #f2f3f7;
+  --surface-raised: #fff;
+  --input-bg: #fff;
+}
+body {
+  background: var(--page);
+  color: var(--text);
+}
+.dashboard-room-card, .dashboard-stat, .feature.card, .room-card {
+  background: var(--surface-soft);
+}
+.dashboard-participants, .dashboard-best-date {
+  border: 1px solid var(--line);
+}
+.theme-switch {
+  flex: 0 0 auto;
+}
+.dashboard-load-notice {
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text);
+  margin: 16px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #8375ff;
+  --primary-dark: #6d5ef0;
+  --soft: #292642;
+  --text: #f0effa;
+  --muted: #b3b6c9;
+  --line: #37394d;
+  --card: #242637;
+  --page: #151723;
+  --surface: #202232;
+  --surface-soft: #292b3d;
+  --surface-raised: #25283b;
+  --input-bg: #292b3e;
+  background: var(--page);
+  color: var(--text);
+}
+[data-theme="dark"] body, [data-theme="dark"] .page-container {
+  background: var(--page);
+  color: var(--text);
+}
+[data-theme="dark"] .site-header,[data-theme="dark"] .mobile-bottom-action {
+  background: #202232;
+  color: var(--text);
+  border-color: var(--line);
+}
+[data-theme="dark"] .card,[data-theme="dark"] .dashboard-stat,[data-theme="dark"] .dashboard-room-card,
+[data-theme="dark"] .dashboard-participants,[data-theme="dark"] .calendar-panel,[data-theme="dark"] .detail-panel,
+[data-theme="dark"] .top-dates,[data-theme="dark"] .room-header,[data-theme="dark"] .room-summary,
+[data-theme="dark"] .form-card,[data-theme="dark"] .modal,[data-theme="dark"] .sheet,
+[data-theme="dark"] .hero-panel,[data-theme="dark"] .menu-pop {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--text);
+}
+[data-theme="dark"] .dashboard-room-card,[data-theme="dark"] .dashboard-stat,[data-theme="dark"] .feature.card {
+  background: var(--surface-soft);
+}
+[data-theme="dark"] h1,[data-theme="dark"] h2,[data-theme="dark"] h3,[data-theme="dark"] strong {
+  color: var(--text);
+}
+[data-theme="dark"] p,[data-theme="dark"] .muted,[data-theme="dark"] .dashboard-room-subtitle,
+[data-theme="dark"] .dashboard-member-count {
+  color: var(--muted);
+}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea,
+[data-theme="dark"] .form-card input,[data-theme="dark"] .form-card textarea,
+[data-theme="dark"] .form-card select,[data-theme="dark"] .join-form input {
+  background: var(--input-bg);
+  border-color: #4a4c63;
+  color: var(--text);
+}
+[data-theme="dark"] input::placeholder,[data-theme="dark"] textarea::placeholder {
+  color: #9295b2;
+}
+[data-theme="dark"] .day-cell,[data-theme="dark"] .top-item,[data-theme="dark"] .hero-day,
+[data-theme="dark"] .dashboard-participants,[data-theme="dark"] .dashboard-best-date,
+[data-theme="dark"] .member-chip.colored {
+  background: #303247;
+  color: var(--text);
+  border-color: #45485f;
+}
+[data-theme="dark"] .day-cell.is-past {
+  background: #222431;
+  color: #777b91;
+  opacity: .8;
+}
+[data-theme="dark"] .day-cell.is-confirmed {
+  background: #143e34;
+  color: #cbf9e9;
+  border-color: #36bd91;
+}
+[data-theme="dark"] .confirmed-schedule-panel,[data-theme="dark"] .top-first {
+  background: #183c34;
+  border-color: #2a7864;
+  color: #e6fff6;
+}
+[data-theme="dark"] .status-pill,[data-theme="dark"] .info-block,[data-theme="dark"] .notice,
+[data-theme="dark"] .inline-feedback,[data-theme="dark"] .selected-confirm-date {
+  background: #34304e;
+  color: #d9d2ff;
+}
+[data-theme="dark"] .btn-secondary,[data-theme="dark"] .icon-button {
+  background: #303247;
+  color: #e8e3ff;
+  border-color: #50516d;
+}
+[data-theme="dark"] .btn-primary,[data-theme="dark"] .dashboard-room-open {
+  background: #6556e8;
+  color: #fff;
+}
+[data-theme="dark"] .top-item:hover {
+  background-color: #584b75;
+  box-shadow: 1px 1px 3px 0px #0007;
+}
+[data-theme="dark"] .hero-visual {
+  background: linear-gradient(130deg,#292442,#282d47);
+}
+[data-theme="dark"] .hero-suggestion,[data-theme="dark"] .floating-pill {
+  background: #34344d;
+  color: var(--text);
+}
+[data-theme="dark"] .dashboard-load-notice {
+  background: var(--surface-soft);
+}
