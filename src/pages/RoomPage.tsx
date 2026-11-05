@@ -407,7 +407,7 @@ export default function RoomPage() {
       </div>
 
       {room.backend === 'supabase' && (
-        <p className="card" style={{ padding: 16, marginTop: 12 }} role="status">
+        <p className="card room-server-info-notice" style={{ padding: 16, marginTop: 12 }} role="status">
           서버 연결 모임입니다. 투표와 일정 확정은 DB에 저장됩니다. 방 설정 및 다음 회차 UI는 아직 준비 중이에요.
         </p>
       )}
