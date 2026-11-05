@@ -1,0 +1,141 @@
+/* D7-04: 모바일 헤더와 달력 밀도 조정. PC 규칙은 유지합니다. */
+@media (max-width: 767px) {
+  .site-header .header-inner {
+    padding-inline: 10px;
+    gap: 8px;
+    min-width: 0;
+  }
+  .site-header .brand {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 4px;
+    font-size: 16px;
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .site-header .brand > span {
+    white-space: nowrap;
+    font-size: inherit;
+    line-height: 1.1;
+  }
+  .site-header .brand .brand-symbol {
+    width: 29px;
+    height: 29px;
+    flex: none;
+  }
+  .site-header .mobile-nav {
+    min-width: 0;
+    gap: 5px;
+    align-items: center;
+  }
+  .site-header .mobile-nav > .icon-button,
+  .site-header .mobile-nav > .theme-switch {
+    flex: 0 0 35px;
+    width: 35px;
+    height: 35px;
+    padding: 7px;
+  }
+  .site-header .mobile-nav > .dashboard-google-connect {
+    min-width: 0;
+    max-width: 145px;
+    padding: 7px 8px;
+    font-size: 10px;
+    gap: 3px;
+  }
+
+  /* 날짜 숫자는 좌상단, 선택 상태는 우상단, 선호 수는 하단에 정리 */
+  .calendar-panel .calendar-grid { gap: 4px; }
+  .calendar-panel .day-cell {
+    min-width: 0;
+    min-height: 74px;
+    padding: 7px 2px 5px;
+    gap: 2px;
+    overflow: hidden;
+  }
+  .calendar-panel .day-cell .day-number {
+    align-self: flex-start;
+    margin-left: 4px;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+  /* 작은 날짜 칸에서는 긴 문구 대신 선택 상태를 아이콘으로 표시 */
+  .calendar-panel .day-cell .day-status-tag {
+    top: 5px;
+    right: 4px;
+    padding: 1px 3px;
+    font-size: 0;
+    line-height: 1;
+  }
+  .calendar-panel .day-cell .day-status-tag::after {
+    content: '✓';
+    font-size: 11px;
+  }
+  .calendar-panel .day-cell .day-status-tag.unavailable::after { content: '×'; }
+  .calendar-panel .day-cell .day-status-tag:not(.mine):not(.unavailable)::after { content: '확'; font-size: 10px; }
+  /* 최다 날짜는 작은 별표로 표시하되 개인 선택 표시와 겹치지 않게 배치 */
+  .calendar-panel .day-cell .day-best-label {
+    top: 22px;
+    right: 4px;
+    padding: 0 2px;
+    font-size: 0;
+    line-height: 1.1;
+  }
+  .calendar-panel .day-cell .day-best-label::after { content: '★'; font-size: 10px; }
+  .calendar-panel .day-cell .day-voters { display: none; }
+  .calendar-panel .day-cell .day-result {
+    width: 100%;
+    margin-top: auto;
+    gap: 1px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .calendar-panel .day-cell .day-result .day-count,
+  .calendar-panel .day-cell .day-result .day-unavailable-pill {
+    max-width: 100%;
+    padding: 0;
+    font-size: 9px;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .site-header .brand { font-size: 14px; gap: 3px; }
+  .site-header .brand .brand-symbol { width: 26px; height: 26px; }
+  .site-header .mobile-nav { gap: 3px; }
+  .site-header .mobile-nav > .icon-button,
+  .site-header .mobile-nav > .theme-switch { flex-basis: 32px; width: 32px; height: 32px; padding: 6px; }
+  .site-header .mobile-nav > .dashboard-google-connect { max-width: 127px; padding: 6px 5px; font-size: 9px; }
+  .calendar-panel .day-cell .day-result .day-count,
+  .calendar-panel .day-cell .day-result .day-unavailable-pill { font-size: 8px; }
+}
+
+/* 모바일 날짜 상세: 한 화면에서 선호/불가를 바로 누를 수 있게 조정 */
+@media (max-width: 767px) {
+  .sheet {
+    max-height: min(78dvh, 620px);
+    padding: 9px 16px calc(14px + env(safe-area-inset-bottom));
+    background: var(--card, #fff);
+    color: var(--text);
+  }
+  .sheet-handle { margin-bottom: 9px; }
+  .sheet-content {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .sheet-content .detail-title { order: 0; }
+  .sheet-content .detail-title h3 { margin: 3px 0 0; font-size: 19px; }
+  .sheet-content .detail-number { display: none; }
+  .sheet-content .preference-stats { order: 1; margin: 0; gap: 6px; }
+  .sheet-content .preference-stats span { padding: 8px 3px; }
+  .sheet-content .preference-stats strong { font-size: 15px; margin: 0; }
+  .sheet-content .preference-actions { order: 2; margin: 1px 0 0; gap: 7px; }
+  .sheet-content .preference-main-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .sheet-content .preference-main-actions .btn,
+  .sheet-content .preference-clear { min-height: 44px; margin-top: 0; padding: 9px 5px; font-size: 13px; }
+  .sheet-content .mobile-member-details { order: 3; padding-top: 5px; border-top: 1px solid var(--border, #d6d7e1); }
+  .sheet-content .mobile-member-details summary { cursor: pointer; padding: 8px 0; font-size: 13px; font-weight: 600; }
+  .sheet-content .mobile-member-details h4 { margin: 10px 0 5px; }
+  .sheet-content .mobile-member-details .member-chip { padding: 5px 8px; }
+  .sheet-content .mobile-member-details .detail-note { margin: 7px 0; }
+}

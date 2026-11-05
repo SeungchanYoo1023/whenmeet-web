@@ -57,6 +57,9 @@ export function DateDetail({ room, myMemberId, date, mobile = false, onClose, on
         <span><strong>{unansweredCount}명</strong> 미응답</span>
       </div>
 
+      {mobile ? (
+        <details className="mobile-member-details">
+          <summary>참여자별 응답 보기</summary>
       <h4>선호하는 참여자</h4>
       <div className="member-chips">
         {room.members.filter((member) => ids.includes(member.id)).map((member) => (
@@ -87,6 +90,41 @@ export function DateDetail({ room, myMemberId, date, mobile = false, onClose, on
       </div>
 
       <p className="muted detail-note">미응답은 선호나 불가 중 아직 결정하지 않은 상태예요.</p>
+        </details>
+      ) : (
+        <>
+      <h4>선호하는 참여자</h4>
+      <div className="member-chips">
+        {room.members.filter((member) => ids.includes(member.id)).map((member) => (
+          <span className="member-chip colored" key={member.id}>
+            <i className="member-dot" style={{ backgroundColor: memberColor(member) }} />
+            {member.nickname}
+            {member.id === myMemberId && ' (나)'}
+          </span>
+        ))}
+        {ids.length === 0 && <p className="muted small">아직 선호한다고 선택한 사람이 없어요.</p>}
+      </div>
+
+      <h4>불가능한 참여자</h4>
+      <div className="member-chips">
+        {room.members.filter((member) => unavailableIds.includes(member.id)).map((member) => (
+          <span className="member-chip unavailable" key={member.id}>{member.nickname}{member.id === myMemberId ? ' (나)' : ''}</span>
+        ))}
+        {unavailableIds.length === 0 && <p className="muted small">불가 응답이 없어요.</p>}
+      </div>
+
+      <h4>미응답 참여자</h4>
+      <div className="member-chips">
+        {room.members.filter((member) => !ids.includes(member.id) && !unavailableIds.includes(member.id)).map((member) => (
+          <span className="member-chip neutral detail-unselected-name" key={member.id}>
+            {member.nickname}
+          </span>
+        ))}
+      </div>
+
+      <p className="muted detail-note">미응답은 선호나 불가 중 아직 결정하지 않은 상태예요.</p>
+        </>
+      )}
 
       {past && <p className="muted small">지난 날짜는 선택하거나 변경할 수 없어요.</p>}
 

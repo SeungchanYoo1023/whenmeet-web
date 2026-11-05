@@ -258,6 +258,8 @@ export default function RoomPage() {
         ? { ...member, submitted: false, responseState: action === 'clear' && !Object.values(nextAvailable).some(ids => ids.includes(myMemberId)) && !Object.values(nextUnavailable).some(ids => ids.includes(myMemberId)) ? 'unanswered' : 'draft', submittedAt: null }
         : member),
     }));
+    // [모바일 UX] 응답 후 달력으로 복귀 (서버 실패 시 기존 오류 복원 로직 유지)
+    setShowSheet(false);
     setSavingVote(true);
     void (async () => {
       try {

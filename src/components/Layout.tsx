@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowLeft, CalendarDays, LayoutDashboard, Plus, Moon, Sun } from 'lucide-react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { CalendarDays, LayoutDashboard, Plus, Moon, Sun } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import GoogleAccountConnect from './dashboard/GoogleAccountConnect';
 
 // [공통 상단] 모든 화면에서 Google 계정 연동 UI를 찾을 수 있게 둡니다.
@@ -16,7 +16,6 @@ export function Header() {
   const themeButton=<button type="button" className="icon-button theme-switch" title={dark?'라이트 모드':'다크 모드'} aria-label={dark?'라이트 모드로 변경':'다크 모드로 변경'} aria-pressed={dark} onClick={()=>setDark(value=>!value)}>{dark?<Sun size={19}/>:<Moon size={19}/>}</button>;
 
   const path = useLocation().pathname;
-  const navigate = useNavigate();
 
   return (
     <header className="site-header">
@@ -41,9 +40,7 @@ export function Header() {
 
         {/* [모바일 메뉴] Google 연동 UI도 노출합니다. */}
         <div className="mobile-nav">
-          <button className="icon-button" type="button" onClick={() => navigate(-1)} aria-label="뒤로">
-            <ArrowLeft size={19} />
-          </button>
+
           <Link className="icon-button" to="/rooms" aria-label="내 모임">
             <CalendarDays size={19} />
           </Link>
