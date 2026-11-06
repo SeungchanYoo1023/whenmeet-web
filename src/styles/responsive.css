@@ -151,7 +151,8 @@
   .calendar-legend {
     gap: 11px;
   }
-  .desktop-submit,.detail-panel,.confirm-shortcut {
+  .desktop-submit,
+  .detail-panel{
     display: none;
   }
   .sidebar {
