@@ -42,14 +42,15 @@ export function ConfirmedSchedule({
       <p><Clock3 size={16} /> 시간: {room.timeText || '미정'}</p>
       <p><MapPin size={16} /> 장소: {room.placeText || '미정'}</p>
       <label className="confirmed-memo-label" htmlFor="confirmed-memo"><StickyNote size={16} /> 모임 메모</label>
-      <textarea
+      <div id="confirmed-memo" style={{ whiteSpace: "pre-wrap" }}>{memo}</div>
+      {/* <textarea
         id="confirmed-memo"
         maxLength={500}
         rows={3}
         placeholder="준비물이나 만날 때 참고할 내용을 적어주세요."
         value={memo}
         readOnly
-      />
+      /> */}
       <small className="muted">모임장이 저장한 메모를 모든 참여자가 볼 수 있어요.</small>
       {/* [D6-14] 확정 일정만 캘린더 파일로 내보냅니다. */}
       <div className="calendar-export">

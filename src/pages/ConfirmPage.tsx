@@ -165,7 +165,8 @@ export default function ConfirmPage() {
           </label>
         </div>
         <label>공유 메모 (최대 500자)
-          <textarea maxLength={500} rows={3} placeholder="준비물, 집합 장소 안내 등" value={memo} onChange={event => setMemo(event.target.value)} />
+          <textarea maxLength={500} rows={3} placeholder="준비물, 집합 장소 안내 등" value={memo} onChange={event => setMemo(event.target.value)} 
+            style={{resize: "none",height: "170px"}}/>
         </label>
         {error && <p className="error" role="alert">{error}</p>}
         <button className="btn btn-primary full" type="submit" disabled={busy || !date || date < dayKey(new Date())}>{room.status === 'confirmed' ? '확정 일정 변경 저장' : '선택한 날짜로 최종 확정하기'}</button>
